@@ -1,0 +1,23 @@
+ <div>
+      <div class="card employeeCard">
+        <div *ngIf="employees.length !== 0">
+          <p class="subTitle nameTitle">
+            {{ employee.firstName | capitalizeFirst }}
+            {{ employee.lastName | capitalizeFirst }}
+          </p>
+          <p class="subTitle">{{ employee.department | capitalizeFirst }}</p>
+          <p class="subTitle">{{ employee.email }}</p>
+        </div>
+        <div class="employee-btns">
+          <button type="button" (click)="handleMoveToDetails(employee.id)">
+            Details
+          </button>
+          <button type="button" (click)="handleAddOrEditEmployee(employee.id)">
+            Edit
+          </button>
+          <button type="button" (click)="handleDeleteEmployee(employee.id)">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>

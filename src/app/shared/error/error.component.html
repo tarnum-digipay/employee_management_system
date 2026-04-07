@@ -1,0 +1,11 @@
+ <div class="error" *ngIf="control && control.touched && control.invalid">
+      <span *ngIf="control.errors?.['required']">This field is required.</span>
+      <span *ngIf="control.errors?.['minlength']">
+        Minimum length {{ control.errors['minlength'].requiredLength }} characters.
+      </span>
+      <span *ngIf="control.errors?.['maxlength']">
+        Maximum length {{ control.errors['maxlength'].requiredLength }} characters.
+      </span>
+      <span *ngIf="control.errors?.['email']">Invalid email address.</span>
+      <!-- Add more generic errors as needed -->
+    </div>

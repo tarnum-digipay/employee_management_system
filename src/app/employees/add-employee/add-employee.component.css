@@ -1,0 +1,114 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title{
+  font-size: 16px;
+  font-weight: 700;
+}
+.subTitle{
+   font-size: 14px;
+  font-weight: 700;
+}
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0px 20px 0px;
+}
+.hideBtn{
+  visibility: hidden;
+}
+.step {
+  display: flex;
+  flex-direction: row;
+  /* label under button */
+  align-items: center;
+}
+
+.step button {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.step p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.step-button {
+  width: 35px;
+  /* width of circle */
+  height: 35px;
+  /* height of circle */
+  border-radius: 50%;
+  /* makes it circular */
+  border: 2px solid #333;
+  /* border style */
+  background-color: #f0f0f0;
+  /* background color */
+  font-size: 14px;
+  /* font size of number */
+  cursor: pointer;
+  margin: 5px;
+  /* space between buttons */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activeStep {
+  background-color: #1a2332;
+  color: #fff;
+  background-color: #1a2332;
+}
+
+
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.textInput {
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.btns {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #1a2332;
+  cursor: pointer;
+  font-size: 14px;
+   color: #fff;
+
+}
+
+.btns:hover {
+  color: #fff;
+  border-color: #2a3445;
+  background-color: #2a3445;
+}
+.btns:disabled {
+  color: #fff;
+  border-color: #2a34458a;
+  background-color: #2a344591;
+}
+
+.groupBtns {
+  display: flex;
+  justify-content: space-between;
+}
+
+.formContainer {
+  margin-bottom: 20px;
+  padding: 20px;
+}

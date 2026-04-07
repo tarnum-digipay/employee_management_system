@@ -1,0 +1,101 @@
+.employees-container {
+}
+
+.employee-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title {
+  font-size: 30px;
+  font-weight: 700;
+}
+.addBtn {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  color: #fff;
+  border-radius: 4px;
+  background-color: #1a2332;
+  cursor: pointer;
+  font-size: 14px;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.addBtn:hover {
+  color: #fff;
+  border-color: #2a3445;
+  background-color: #2a3445;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  /* label on top, input below */
+  max-width: 400px;
+  /* optional width */
+  margin: 10px 0;
+  font-family: Arial, sans-serif;
+}
+
+.search-form label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  /* space between label and input */
+}
+
+.search-form input {
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+  /* input takes full form width */
+  box-sizing: border-box;
+}
+
+.search-form input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 3px #007bff;
+}
+
+.employeeCard {
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 20px;
+  justify-content: space-between;
+  background-color: #f8f9fa; /* a soft off-white */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.employee-btns {
+}
+
+.employee-btns button {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+ background-color: #1a2332;
+  cursor: pointer;
+  font-size: 14px;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+  margin-right: 10px;
+  color: #fff;
+
+}
+
+.employee-btns button:hover {
+  border-color: #2a3445;
+  background-color: #2a3445;}
+.subTitle {
+  font-size: 14px;
+}
+.nameTitle {
+  font-weight: 600;
+}

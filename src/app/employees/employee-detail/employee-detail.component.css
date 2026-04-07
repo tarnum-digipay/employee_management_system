@@ -1,0 +1,39 @@
+
+.detailsCard{
+padding: 20px;
+}
+.btnsContainer{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.btns {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+ background-color: #1a2332;
+  cursor: pointer;
+  font-size: 14px;
+  color: #fff;
+ 
+}
+.btns:hover {
+  color: #fff;
+  border-color: #2a3445;
+  background-color: #2a3445;
+}
+
+.subContent{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+}
+.fullname{
+    font-size: 20px;
+    font-weight: 600;
+}
+.title{
+    font-size: 16px;
+      font-weight: 700;
+
+}

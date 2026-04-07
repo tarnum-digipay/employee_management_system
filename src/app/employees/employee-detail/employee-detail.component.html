@@ -1,0 +1,31 @@
+<div >
+  <div class="btnsContainer">
+    <button type="button" (click)="handleBack()" class="btns">Back to Directory</button>
+    <button type="button" (click)="handleEdit()" class="btns">Edit</button>
+  </div>
+<div class="card detailsCard">
+  <div>
+    <h2 class="fullname">{{ employeeObj.firstName | capitalizeFirst}} {{ employeeObj.lastName | capitalizeFirst }}</h2>
+    <p>{{ employeeObj.role }}</p>
+  </div>
+
+  <div class="subContent">
+    <div>
+      <h2 class="title">Email</h2>
+      <p >{{ employeeObj.email }}</p>
+    </div>
+    <div>
+       <h2 class="title">Department</h2>
+      <p>{{ employeeObj.department }}</p>
+    </div>
+    <div>
+       <h2 class="title">Joined</h2>
+      <p>{{ employeeObj.startDate }}</p>
+    </div>
+    <div>
+       <h2 class="title">Employee Id</h2>
+      <p>{{ employeeObj.email }}</p>
+    </div>
+  </div>
+  </div>
+</div>

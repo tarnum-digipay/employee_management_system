@@ -1,0 +1,208 @@
+<div>
+  <div class="header">
+    <h2>{{ employeeId ? "Edit Employee" : "New Employee" }}</h2>
+    <button type="button" (click)="handleCancel()" class="btns hoverBtn">
+      cancel
+    </button>
+  </div>
+  <div class="btn-group">
+    <div class="step">
+      <button
+        [ngClass]="{
+          'step-button': true,
+          activeStep: currentStep === steps.PERSONAL_DETAILS,
+        }"
+      >
+        1
+      </button>
+      <p>Personal</p>
+    </div>
+    <div class="step">
+      <button
+        [ngClass]="{
+          'step-button': true,
+          activeStep: currentStep === steps.JOB,
+        }"
+      >
+        2
+      </button>
+
+      <p>Job</p>
+    </div>
+    <div class="step">
+      <button
+        [ngClass]="{
+          'step-button': true,
+          activeStep: currentStep === steps.REVIEW,
+        }"
+      >
+        3
+      </button>
+
+      <p>Review</p>
+    </div>
+  </div>
+  <div>
+    <form
+      [formGroup]="empFormBuilder"
+      (ngSubmit)="handleSubmit(empFormBuilder)"
+      class="step-card card row formContainer"
+    >
+      <!-- step-1 ---  Personal Details -->
+      <div
+        class="step1 col-lg-4"
+        *ngIf="currentStep === steps.PERSONAL_DETAILS"
+        formGroupName="personalDetails"
+      >
+        <p class="title">Personal Details</p>
+        <div class="inputWrapper">
+          <label for="firsName" class="subTitle">FirstName</label>
+          <input
+            type="text"
+            name="firsName"
+            minlength="2"
+            maxlength="50"
+            required
+            placeholder="Enter FirstName here.."
+            formControlName="firstName"
+            class="textInput"
+          />
+          <app-error
+            [control]="personalDetailsGroup.controls.firstName"
+          ></app-error>
+        </div>
+        <div class="inputWrapper">
+          <label for="lastName" class="subTitle">LastName</label>
+          <input
+            type="text"
+            name="lastName"
+            minlength="2"
+            maxlength="50"
+            required
+            placeholder="Enter LastName here.."
+            formControlName="lastName"
+            class="textInput"
+          />
+          <app-error
+            [control]="personalDetailsGroup.controls.lastName"
+          ></app-error>
+        </div>
+        <div class="inputWrapper">
+          <label for="email" class="subTitle">Work Email</label>
+          <input
+            type="text"
+            name="email"
+            minlength="10"
+            maxlength="50"
+            required
+            placeholder="Enter Work Email here.."
+            formControlName="email"
+            class="textInput"
+          />
+          <app-error
+            [control]="personalDetailsGroup.controls.email"
+          ></app-error>
+        </div>
+        <div></div>
+      </div>
+      <!-- step-2 --- Role & department -->
+
+      <div
+        class="step1 col-lg-4"
+        *ngIf="currentStep === steps.JOB"
+        formGroupName="jobRole"
+      >
+        <p class="title">Role & department</p>
+
+        <div class="inputWrapper">
+          <label for="department" class="subTitle">Department</label>
+          <select
+            id="department"
+            formControlName="department"
+            class="textInput"
+            required
+          >
+            <option value="" disabled>Select Department</option>
+            <option *ngFor="let dep of departments" [value]="dep.value">
+              {{ dep.value }}
+            </option>
+          </select>
+          <app-error [control]="jobRoleGroup.controls.department"></app-error>
+        </div>
+        <div class="inputWrapper">
+          <label for="role" class="subTitle">Job Title</label>
+          <input
+            type="text"
+            name="jobTitle"
+            minlength="5"
+            maxlength="50"
+            required
+            placeholder="Enter Job Title here.."
+            formControlName="role"
+            class="textInput"
+          />
+          <app-error [control]="jobRoleGroup.controls.role"></app-error>
+        </div>
+        <div class="inputWrapper">
+          <label for="startDate" class="subTitle">Start Date</label>
+          <input
+            type="date"
+            formControlName="startDate"
+            class="textInput"
+            required
+          />
+          <app-error [control]="jobRoleGroup.controls.startDate"></app-error>
+        </div>
+      </div>
+      <!-- step-3 --- Review -->
+
+      <div class="col-lg-4" *ngIf="currentStep === steps.REVIEW">
+        <p class="title">Role & department</p>
+
+        <div>
+          <label class="subTitle">Name:</label>
+          <p>
+            {{ personalDetailsGroup.value.firstName }}
+            {{ personalDetailsGroup.value.lastName }}
+          </p>
+        </div>
+        <div>
+          <label class="subTitle">Email:</label>
+          <p>{{ personalDetailsGroup.value.email }}</p>
+        </div>
+        <div>
+          <label class="subTitle">Department:</label>
+          <p>{{ jobRoleGroup.value.department }}</p>
+        </div>
+        <div>
+          <label class="subTitle">Role:</label>
+          <p>{{ jobRoleGroup.value.role }}</p>
+        </div>
+        <div>
+          <label class="subTitle">Start Date:</label>
+          <p>{{ jobRoleGroup.value.startDate }}</p>
+        </div>
+        <button type="submit" class="btns">Save Employee</button>
+      </div>
+    </form>
+    <div class="groupBtns">
+      <button
+        type="button"
+        (click)="handleBack()"
+        [ngClass]="{btns:true,hideBtn:currentStep === steps.PERSONAL_DETAILS}"
+        class="btns"
+      >
+        Back
+      </button>
+      <button
+        *ngIf="currentStep !== steps.REVIEW"
+        type="button"
+        (click)="handleNext()"
+        [disabled]="isContinue()"
+        class="btns"
+      >
+        Continue
+      </button>
+    </div>
+  </div>
+</div>

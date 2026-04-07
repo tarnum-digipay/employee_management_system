@@ -1,0 +1,24 @@
+
+<nav class="navbar">
+  <ul  class="heading">
+    <li  class="navLink">
+      <a routerLink="/" class="title">Employee Management System</a>
+    </li>
+  </ul>
+
+  <ul class="navbarMenu" >
+    <li class="navLink">
+      <a routerLink="/" >Directory</a>
+    </li>
+    <li class="navLink" >
+      <a routerLink="/employees/new">Add Employee</a>
+    </li>
+  </ul>
+</nav>
+<div class="container col-12">
+<div class="row contentContainer">
+  <div class="col-12 col-md-6 col-lg-12 contentCol">
+  <router-outlet></router-outlet>
+  </div>
+</div>
+</div>

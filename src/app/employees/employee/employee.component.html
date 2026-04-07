@@ -1,0 +1,52 @@
+<div class="employees-container">
+  <div class="employee-header">
+    <div>
+      <h2 class="title">Employees</h2>
+      <p>Showing of {{ totalEmployees }} of {{ totalEmployees }} records</p>
+    </div>
+    <div>
+      <button type="button" class="addBtn" (click)="handleAddOrEditEmployee()">
+        Add Employee
+      </button>
+    </div>
+  </div>
+  <div>
+    <form class="search-form">
+      <label for="" style="margin-right: 8px">Search Directory</label
+      ><input
+        type="text"
+        placeholder="Name,email,department,Or role..."
+        (input)="handleSearch(searchTerm)"
+        [formControl]="searchTerm"
+      />
+    </form>
+    <div *ngFor="let employee of employees">
+      <div class="card employeeCard" *ngIf="totalEmployees === 0">
+        <p>No Records</p>
+      </div>
+
+      <!-- <app-employee-card [employee]="employee" employeesLength="employees.length"></app-employee-card> -->
+      <div class="card employeeCard">
+        <div *ngIf="employees.length !== 0">
+          <p class="subTitle nameTitle">
+            {{ employee.firstName | capitalizeFirst }}
+            {{ employee.lastName | capitalizeFirst }}
+          </p>
+          <p class="subTitle">{{ employee.department | capitalizeFirst }}</p>
+          <p class="subTitle">{{ employee.email }}</p>
+        </div>
+        <div class="employee-btns">
+          <button type="button" (click)="handleMoveToDetails(employee.id)">
+            Details
+          </button>
+          <button type="button" (click)="handleAddOrEditEmployee(employee.id)">
+            Edit
+          </button>
+          <button type="button" (click)="handleDeleteEmployee(employee.id)">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

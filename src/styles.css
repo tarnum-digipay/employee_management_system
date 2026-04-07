@@ -1,1 +1,24 @@
 /* You can add global styles to this file, and also import other style files */
+body, html {
+  height: 100%;           /* Make sure body takes full height */
+  margin: 0;              /* Remove default margin */
+  background-color: #f0f2f5;  /* Your desired background color */
+  font-family: Arial, sans-serif; /* Optional global font */
+}
+
+app-root {
+  display: block;
+  min-height: 100%;       /* Ensure app fills full height */
+}
+
+
+/* example.component.css */
+.hoverBtn {
+  transition: all 0.3s ease;
+}
+
+.hoverBtn:hover {
+  background-color: #1a2332;
+  color: #fff;
+  border-color: #1a2332;
+}
