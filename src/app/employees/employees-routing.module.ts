@@ -7,7 +7,7 @@ import { EmployeeDetailComponent } from './employee-detail/employee-detail.compo
 const routes: Routes = [
   { path: '', component: EmployeeComponent,pathMatch:'full' },
   { path: 'new', component: AddEmployeeComponent},
-  { path: 'edit/:id', component: AddEmployeeComponent},
+  { path: 'edit/:id', component: AddEmployeeComponent },
   { path: ':id', component: EmployeeDetailComponent},
 ];
 

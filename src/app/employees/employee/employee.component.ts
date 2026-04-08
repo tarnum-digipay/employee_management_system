@@ -3,7 +3,6 @@ import { EmployeeService } from '../../employee.service';
 import { Router } from '@angular/router';
 import { EmployeesData } from '../../utils';
 import { FormControl } from '@angular/forms';
-// import { EmployeeCardComponent } from '../components/employee-card/employee-card.component';
 
 @Component({
   selector: 'app-employee',

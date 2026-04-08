@@ -13,14 +13,12 @@ import { EmployeeCardComponent } from './employee-card/employee-card.component';
     EmployeeComponent,
     AddEmployeeComponent,
     EmployeeDetailComponent,
-    EmployeeCardComponent
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
     EmployeesRoutingModule,
-    EmployeeCardComponent,
     SharedModule,
   ],
 })

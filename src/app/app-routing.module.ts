@@ -1,17 +1,25 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { NavbarModule } from './navbar/navbar.module';
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
 const routes: Routes = [
   {
     path: '',
-    loadChildren: () =>
-      import('./navbar/navbar.module').then((m) => m.NavbarModule),
+    redirectTo: 'employees',
+    pathMatch: 'full',
   },
+  {
+    path: 'employees',
+    // component: EmployeeComponent,
+    loadChildren:()=>import('../app/employees/employees.module').then((m)=>m.EmployeesModule)
+
+  },
+
+  { path: '**', component: PageNotFoundComponent },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes),NavbarModule],
+  imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}
