@@ -45,4 +45,5 @@ Thumbs.db
 .angular/
 
 # vs code
-.vscode/
+.vscode/*
+!.vscode/extensions.json
