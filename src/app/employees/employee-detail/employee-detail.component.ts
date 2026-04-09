@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { EmployeeService } from 'src/app/employee.service';
+import { EmployeeService } from 'src/app/employees/services/employee.service';
 
 @Component({
   selector: 'app-employee-detail',

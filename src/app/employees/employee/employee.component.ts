@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { EmployeeService } from '../../employee.service';
+import { EmployeeService } from '../services/employee.service';
 import { Router } from '@angular/router';
 import { EmployeesData } from '../../utils';
 import { FormControl } from '@angular/forms';
@@ -8,6 +8,8 @@ import { FormControl } from '@angular/forms';
   selector: 'app-employee',
   templateUrl: './employee.component.html',
   styleUrls: ['./employee.component.css'],
+  providers:[EmployeeService]
+
 })
 export class EmployeeComponent {
   searchTerm: any = new FormControl();
